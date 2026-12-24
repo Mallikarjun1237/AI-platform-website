@@ -399,6 +399,18 @@ export function LandingPage({ onOpenDemoPage, onActivePaletteChange }: Props) {
 
         {/* Hero Interactive Bar */}
         <div className="w-full max-w-2xl mx-auto relative z-20 space-y-3.5">
+          <motion.div
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.28 }}
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full jelly-glass text-xs font-bold mx-auto"
+          >
+            <Sparkles className="w-3.5 h-3.5 opacity-80 shrink-0" />
+            <span>
+              Try dragging &amp; pulling the playful 3D jelly above — it splits as workers!
+            </span>
+          </motion.div>
+
           <form
             onSubmit={handleSwapRole}
             className="jelly-dark-pill rounded-full p-2 pl-5 flex items-center gap-2"
@@ -680,13 +692,13 @@ export function LandingPage({ onOpenDemoPage, onActivePaletteChange }: Props) {
                   <span>Smart Task Splitting</span>
                 </div>
                 <p className="text-[11px] opacity-85 leading-snug">
-                  Splits whole tasks (OCR, Embeddings, DuckDB SQL, Summary), pauses when staff work, fails over in 15s.
+                  Splits whole tasks (OCR, Embeddings, SQL, Summary, ML Training), pauses when staff works, and reconnects automatically.
                 </p>
               </div>
             </div>
 
             {/* Interactive Office Savings Estimator */}
-            <div className="jelly-glass rounded-[28px] p-4 sm:p-5 space-y-3">
+            {/* <div className="jelly-glass rounded-[28px] p-4 sm:p-5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-extrabold">See What Your Office Saves Every Month</span>
                 <span className="px-2.5 py-0.5 rounded-full bg-white/75 text-[10px] font-bold">
@@ -765,7 +777,7 @@ export function LandingPage({ onOpenDemoPage, onActivePaletteChange }: Props) {
               <div className="text-[10px] opacity-75">
                 *Illustrative comparison vs per-seat cloud SaaS (~₹1,650/user) + metered document APIs. Every byte stays on your drives.
               </div>
-            </div>
+            </div> */}
 
             {/* Interactive Office LAN Simulator */}
             <div className="jelly-glass rounded-[28px] p-4 sm:p-5 space-y-3">
