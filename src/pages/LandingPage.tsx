@@ -22,7 +22,7 @@ import { BlobWipe } from "../components/BlobWipe";
 import { JellyCanvas } from "../components/JellyCanvas";
 import { JellyHeading, JellyWordmark } from "../components/JellyText";
 import { SITE_CONFIG } from "../config";
-import { DEMO_AGENT_PRESETS, runMiniDemoAgent } from "../data/demoAgents";
+import { DEMO_AGENT_PRESETS } from "../data/demoAgents";
 import {
   HERO_PERSONAS,
   PALETTES,
@@ -41,6 +41,7 @@ type SectionKey =
   | "hero"
   | "lifecycle"
   | "demo-preview"
+  | "demo-agents"
   | "mesh"
   | "sovereign"
   | "it-gate"
@@ -139,10 +140,6 @@ export function LandingPage({ onOpenDemoPage, onActivePaletteChange }: Props) {
   const [wipeColor, setWipeColor] = useState(PALETTES.lilac.milk);
 
   const [lifecycleIdx, setLifecycleIdx] = useState(0);
-  const [previewPresetId, setPreviewPresetId] = useState(DEMO_AGENT_PRESETS[0].id);
-  const [previewResult, setPreviewResult] = useState(() =>
-    runMiniDemoAgent(DEMO_AGENT_PRESETS[0], DEMO_AGENT_PRESETS[0].sampleQuestions[0])
-  );
 
   // Interactive LAN Mesh Simulator
   const [nodes, setNodes] = useState([
@@ -180,6 +177,7 @@ export function LandingPage({ onOpenDemoPage, onActivePaletteChange }: Props) {
     hero: null,
     lifecycle: null,
     "demo-preview": null,
+    "demo-agents": null,
     mesh: null,
     sovereign: null,
     "it-gate": null,
@@ -192,6 +190,7 @@ export function LandingPage({ onOpenDemoPage, onActivePaletteChange }: Props) {
       hero: activeHero.palette,
       lifecycle: PALETTES.peach,
       "demo-preview": PALETTES.lime,
+      "demo-agents": PALETTES.lime,
       mesh: PALETTES.sky,
       sovereign: PALETTES.mint,
       "it-gate": PALETTES.lilac,
@@ -231,6 +230,8 @@ export function LandingPage({ onOpenDemoPage, onActivePaletteChange }: Props) {
           color: PALETTES.peach.jelly,
         };
       case "demo-preview":
+        return { x: -2.35, y: 0.05, scale: 0.88, shape: "chart", color: PALETTES.lime.jelly };
+      case "demo-agents":
         return { x: -2.35, y: 0.05, scale: 0.88, shape: "chart", color: PALETTES.lime.jelly };
       case "mesh":
         return { x: 2.55, y: 0.05, scale: 0.8, shape: "split", color: PALETTES.sky.jelly };
@@ -336,8 +337,6 @@ export function LandingPage({ onOpenDemoPage, onActivePaletteChange }: Props) {
     );
     setMeshLog("Node slept! 15s heartbeat automatically shifts its droplet to awake idle PCs.");
   }
-
-  const activePreset = DEMO_AGENT_PRESETS.find((p) => p.id === previewPresetId) || DEMO_AGENT_PRESETS[0];
 
   return (
     <div className="relative">
@@ -547,7 +546,7 @@ export function LandingPage({ onOpenDemoPage, onActivePaletteChange }: Props) {
         </div>
       </section>
 
-      {/* SECTION 2: JELLY ON LEFT, MINI-DEMO PLAYGROUND ON RIGHT */}
+      {/* SECTION 2: JELLY ON LEFT, PLAIN-ENGLISH NO-CODE BUILDER ON RIGHT */}
       <section
         id="demo-preview"
         ref={(el) => { sectionRefs.current["demo-preview"] = el; }}
@@ -557,90 +556,114 @@ export function LandingPage({ onOpenDemoPage, onActivePaletteChange }: Props) {
           <div className="lg:col-span-4 min-h-[220px]" />
 
           <div className="lg:col-span-8 relative z-20 space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <div>
-                <span className="inline-block px-3.5 py-1 rounded-full jelly-glass text-xs font-bold mb-3">
-                  Play Before You Sign Up
-                </span>
-                <JellyHeading
-                  text="Test 4 mini agents on dummy SME data."
-                  as="h2"
-                  className="font-display text-4xl sm:text-5xl font-bold leading-tight"
-                />
+            <div>
+              <span className="inline-block px-3.5 py-1 rounded-full jelly-glass text-xs font-bold mb-3">
+                No-Code Agent Builder
+              </span>
+              <JellyHeading
+                text="Architect autonomous office workflows in plain language."
+                as="h2"
+                className="font-display text-4xl sm:text-5xl font-bold leading-tight"
+              />
+              <p className="text-sm sm:text-base font-medium opacity-85 leading-relaxed mt-4 max-w-2xl">
+                Your non-technical teams do not need to learn programming. They describe the work in everyday language, attach the files and tools the agent needs, then test and refine it in a guided visual builder.
+              </p>
+            </div>
+
+            <div className="grid sm:grid-cols-3 gap-2.5">
+              <div className="jelly-glass rounded-3xl p-4 space-y-2">
+                <div className="w-8 h-8 rounded-full jelly-dark-pill flex items-center justify-center text-xs font-bold">
+                  01
+                </div>
+                <h3 className="font-display text-lg font-bold">Describe the job</h3>
+                <p className="text-xs opacity-80 leading-relaxed">
+                  Write what you want in normal words—no code, syntax, or technical setup.
+                </p>
               </div>
-              <button
-                onClick={() => onOpenDemoPage(previewPresetId)}
-                className="jelly-dark-pill px-5 py-2.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
-              >
-                Open /demo Playground
-                <ArrowRight className="w-4 h-4" />
-              </button>
+              <div className="jelly-glass rounded-3xl p-4 space-y-2">
+                <div className="w-8 h-8 rounded-full jelly-dark-pill flex items-center justify-center text-xs font-bold">
+                  02
+                </div>
+                <h3 className="font-display text-lg font-bold">Add your inputs</h3>
+                <p className="text-xs opacity-80 leading-relaxed">
+                  Connect PDFs, Excel sheets, folders, rules, and approvals your team already uses.
+                </p>
+              </div>
+              <div className="jelly-glass rounded-3xl p-4 space-y-2">
+                <div className="w-8 h-8 rounded-full jelly-dark-pill flex items-center justify-center text-xs font-bold">
+                  03
+                </div>
+                <h3 className="font-display text-lg font-bold">Test and improve</h3>
+                <p className="text-xs opacity-80 leading-relaxed">
+                  Run the agent, review every result, and change the instructions in plain English anytime.
+                </p>
+              </div>
+            </div>
+
+            <div className="jelly-glass rounded-[32px] p-5 sm:p-6 space-y-4">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider opacity-75">
+                <Sparkles className="w-4 h-4" />
+                Example agent brief
+              </div>
+              <div className="bg-white/85 rounded-2xl p-4 sm:p-5">
+                <p className="font-display text-lg sm:text-xl font-bold leading-relaxed">
+                  “Check every invoice against its purchase order, flag any amount above the approved limit, and ask an accountant to approve exceptions.”
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {["No programming", "Guided visual steps", "Editable anytime", "IT-approved before launch"].map((label) => (
+                  <span key={label} className="px-3 py-1.5 rounded-full bg-white/75 text-xs font-bold">
+                    {label}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 2B: SHORT READY-MADE AGENT PICKS */}
+      <section
+        id="demo-agents"
+        ref={(el) => { sectionRefs.current["demo-agents"] = el; }}
+        className="min-h-[70vh] py-20 px-4 flex items-center"
+      >
+        <div className="max-w-6xl mx-auto w-full grid lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-4 min-h-[200px]" />
+
+          <div className="lg:col-span-8 relative z-20 space-y-5">
+            <div>
+              <span className="inline-block px-3.5 py-1 rounded-full jelly-glass text-xs font-bold mb-3">
+                Ready-Made Agent Examples
+              </span>
+              <JellyHeading
+                text="Not sure where to start? Try one of these."
+                as="h2"
+                className="font-display text-4xl sm:text-5xl font-bold leading-tight"
+              />
+              <p className="text-sm sm:text-base font-medium opacity-85 leading-relaxed mt-3">
+                Pick a ready-made agent, explore it with safe sample data, and see how a plain-English workflow works before building your own.
+              </p>
             </div>
 
             <div className="grid sm:grid-cols-2 gap-2.5">
               {DEMO_AGENT_PRESETS.map((preset) => (
-                <motion.button
+                <button
                   key={preset.id}
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scaleX: 1.05, scaleY: 0.94 }}
-                  onClick={() => {
-                    setPreviewPresetId(preset.id);
-                    setPreviewResult(runMiniDemoAgent(preset, preset.sampleQuestions[0]));
-                    soundEngine.playPop(430);
-                  }}
-                  className={`text-left p-4 rounded-3xl transition cursor-pointer ${
-                    previewPresetId === preset.id ? "jelly-dark-pill" : "jelly-glass hover:bg-white/50"
-                  }`}
+                  onClick={() => onOpenDemoPage(preset.id)}
+                  className="jelly-glass hover:bg-white/55 transition text-left p-4 rounded-3xl cursor-pointer"
                 >
                   <div className="text-[10px] uppercase tracking-wider font-bold opacity-75">
                     {preset.category}
                   </div>
                   <div className="font-display text-lg font-bold mt-0.5">{preset.name}</div>
-                  <div className="text-xs opacity-80 mt-0.5">{preset.tagline}</div>
-                </motion.button>
-              ))}
-            </div>
-
-            <div className="jelly-glass rounded-[32px] p-6 space-y-4">
-              <div className="flex flex-wrap gap-2">
-                {activePreset.sampleQuestions.map((q) => (
-                  <button
-                    key={q}
-                    onClick={() => {
-                      setPreviewResult(runMiniDemoAgent(activePreset, q));
-                      soundEngine.playPop(500);
-                    }}
-                    className="px-3.5 py-2 rounded-2xl bg-white/80 hover:bg-white text-xs font-bold transition inline-flex items-center gap-2 cursor-pointer"
-                  >
-                    <Play className="w-3.5 h-3.5 shrink-0" />
-                    "{q}"
-                  </button>
-                ))}
-              </div>
-
-              <motion.div
-                key={previewResult.answer}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="bg-white/85 rounded-2xl p-4 space-y-2.5 text-xs sm:text-sm font-medium"
-              >
-                <div className="flex items-center justify-between text-xs font-bold">
-                  <span>{activePreset.name} Output</span>
-                  {previewResult.awaitingApproval && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-black/10">Paused at Approval Gate</span>
-                  )}
-                </div>
-                <div className="whitespace-pre-wrap leading-relaxed">{previewResult.answer}</div>
-                {previewResult.citations.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    {previewResult.citations.map((c, i) => (
-                      <span key={i} className="px-2.5 py-0.5 rounded-lg bg-black/5 text-[11px] font-bold">
-                        {c.source}
-                      </span>
-                    ))}
+                  <div className="text-xs opacity-80 mt-1">{preset.tagline}</div>
+                  <div className="text-xs font-bold inline-flex items-center gap-1 mt-3">
+                    Try this agent
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </div>
-                )}
-              </motion.div>
+                </button>
+              ))}
             </div>
           </div>
         </div>
